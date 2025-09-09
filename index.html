@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>आपका ब्रांड | होम</title>
+  <meta name="description" content="आपके ब्रांड/सेवा का संक्षिप्त विवरण।" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f172a;       /* slate-900 */
+      --card:#111827cc;   /* semi dark */
+      --text:#e5e7eb;     /* slate-200 */
+      --muted:#a1a1aa;    /* zinc-400 */
+      --brand:#22c55e;    /* green-500 */
+      --brand-2:#16a34a;  /* green-600 */
+      --ring:#22c55e55;
+      --shadow:0 20px 40px rgba(0,0,0,.35);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;background:linear-gradient(180deg,#0b1224, #0f172a);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{max-width:1100px;margin:0 auto;padding:0 20px}
+    /* Navbar */
+    .nav{position:sticky;top:0;z-index:50;background:rgba(15,23,42,.6);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid #ffffff10}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+    .brand{display:flex;gap:10px;align-items:center;font-weight:700}
+    .brand-badge{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--brand),#4ade80)}
+    .nav-links{display:flex;gap:22px}
+    .nav-cta{display:flex;gap:12px;align-items:center}
+    .btn{padding:10px 16px;border-radius:12px;border:1px solid #ffffff22;transition:.2s ease;background:#0b1224}
+    .btn:hover{transform:translateY(-1px);border-color:#ffffff44}
+    .btn-primary{background:var(--brand);color:#06280f;border:none;box-shadow:var(--shadow)}
+    .btn-primary:hover{background:var(--brand-2)}
+    .menu-btn{display:none;background:none;border:none;color:var(--text);font-size:22px}
+    /* Hero */
+    .hero{padding:72px 0 40px}
+    .hero-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center}
+    .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;border:1px dashed #ffffff2a;color:#a7f3d0;background:#052e1c}
+    .h1{font-size:44px;line-height:1.1;margin:14px 0 10px}
+    .lead{color:var(--muted);font-size:18px}
+    .card{background:var(--card);border:1px solid #ffffff10;border-radius:var(--radius);box-shadow:var(--shadow)}
+    .hero-card{padding:20px}
+    .hero-img{border-radius:14px;border:1px solid #ffffff14}
+    .hero-cta{margin-top:18px;display:flex;gap:12px;flex-wrap:wrap}
+    /* Features */
+    .section{padding:64px 0}
+    .section h2{font-size:28px;margin:0 0 8px}
+    .section p{color:var(--muted);margin:0 0 24px}
+    .grid{display:grid;gap:18px}
+    .grid-3{grid-template-columns:repeat(3,1fr)}
+    .feature{padding:18px}
+    .feature h3{margin:8px 0 6px}
+    .pill{font-size:12px;color:#94a3b8}
+    /* Testimonials */
+    .avatar{width:42px;height:42px;border-radius:50%;background:#1f2937;border:1px solid #ffffff22}
+    .quote{font-style:italic;color:#d1d5db}
+    /* Contact */
+    .form{display:grid;gap:12px}
+    .input, textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #ffffff22;background:#0b1224;color:var(--text);outline:0}
+    .input:focus, textarea:focus{box-shadow:0 0 0 4px var(--ring)}
+    textarea{min-height:120px;resize:vertical}
+    /* Footer */
+    .footer{padding:32px 0;border-top:1px solid #ffffff10;color:#94a3b8;font-size:14px}
+    /* Responsive */
+    @media(max-width:900px){
+      .hero-grid{grid-template-columns:1fr}
+      .nav-links{display:none}
+      .menu-btn{display:block}
+    }
+    /* Utility */
+    .center{display:flex;align-items:center;justify-content:center}
+    .muted{color:var(--muted)}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#home">
+        <span class="brand-badge" aria-hidden="true"></span>
+        <span>आपका ब्रांड</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">फ़ीचर्स</a>
+        <a href="#work">काम</a>
+        <a href="#testimonials">रिव्यू</a>
+        <a href="#contact">संपर्क</a>
+      </nav>
+      <div class="nav-cta">
+        <a href="#contact" class="btn">डेमो</a>
+        <a href="#contact" class="btn btn-primary">कॉन्टैक्ट</a>
+        <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Toggle menu">☰</button>
+      </div>
+    </div>
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="container" hidden>
+      <div class="card" style="padding:12px;margin:10px 0;">
+        <a href="#features" class="btn" style="display:block;margin:6px 0;">फ़ीचर्स</a>
+        <a href="#work" class="btn" style="display:block;margin:6px 0;">काम</a>
+        <a href="#testimonials" class="btn" style="display:block;margin:6px 0;">रिव्यू</a>
+        <a href="#contact" class="btn btn-primary" style="display:block;margin:6px 0;">कॉन्टैक्ट</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero container" id="home">
+    <div class="hero-grid">
+      <div>
+        <span class="badge">🚀 नया लॉन्च • 2025</span>
+        <h1 class="h1">अपने बिज़नेस को दें एक <span style="color:var(--brand)">शानदार</span> ऑनलाइन पहचान</h1>
+        <p class="lead">तेज़, सुरक्षित और मोबाइल-फ्रेंडली वेबसाइट—जो ग्राहक पसंद करें और सर्च इंजन भी।</p>
+        <div class="hero-cta">
+          <a href="#contact" class="btn btn-primary">मुझसे बात करें</a>
+          <a href="#features" class="btn">फ़ीचर्स देखें</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <img class="hero-img" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop" alt="लैपटॉप पर वेबसाइट प्रीव्यू">
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section container" id="features">
+    <h2>क्यों चुनें हमें?</h2>
+    <p>आपके ब्रांड के हिसाब से कस्टम डिज़ाइन, तेज़ परफॉर्मेंस और आसान मैनेजमेंट।</p>
+    <div class="grid grid-3">
+      <article class="card feature">
+        <div class="pill">परफॉर्मेंस</div>
+        <h3>तेज़ लोडिंग</h3>
+        <p class="muted">लाइटवेट कोड, इमेज ऑप्टिमाइज़ेशन और SEO-ready स्ट्रक्चर।</p>
+      </article>
+      <article class="card feature">
+        <div class="pill">ब्रांडिंग</div>
+        <h3>कस्टम डिज़ाइन</h3>
+        <p class="muted">आपके रंग, फ़ॉन्ट और स्टाइल—पूरी तरह आपके ब्रांड के अनुसार।</p>
+      </article>
+      <article class="card feature">
+        <div class="pill">सपोर्ट</div>
+        <h3>आसान अपडेट</h3>
+        <p class="muted">कंटेंट बदलना सरल—बिना डेवलपर पर निर्भर हुए।</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Work -->
+  <section class="section container" id="work">
+    <h2>हाल का काम</h2>
+    <p>यहाँ 3 प्रोजेक्ट कार्ड दिख रहे हैं—आप अपनी इमेज/लिंक लगा दें।</p>
+    <div class="grid grid-3">
+      <article class="card feature">
+        <img src="https://images.unsplash.com/photo-1520975922329-8ce2faa4e3f4?q=80&w=1200&auto=format&fit=crop" alt="प्रोजेक्ट 1">
+        <h3>प्रोजेक्ट 1</h3>
+        <p class="muted">ई-कॉमर्स लैंडिंग पेज</p>
+      </article>
+      <article class="card feature">
+        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop" alt="प्रोजेक्ट 2">
+        <h3>प्रोजेक्ट 2</h3>
+        <p class="muted">पोर्टफोलियो वेबसाइट</p>
+      </article>
+      <article class="card feature">
+        <img src="https://images.unsplash.com/photo-1556761175-129418cb2dfe?q=80&w=1200&auto=format&fit=crop" alt="प्रोजेक्ट 3">
+        <h3>प्रोजेक्ट 3</h3>
+        <p class="muted">SaaS मार्केटिंग पेज</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section container" id="testimonials">
+    <h2>लोग क्या कहते हैं</h2>
+    <div class="grid">
+      <article class="card feature" style="display:flex;gap:14px;align-items:flex-start">
+        <img class="avatar" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=300&auto=format&fit=crop" alt="">
+        <div>
+          <p class="quote">“एक हफ्ते में हमारी लीड्स दोगुनी हो गईं!”</p>
+          <div class="pill">— आर्या, स्टार्टअप फ़ाउंडर</div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section container" id="contact">
+    <h2>संपर्क करें</h2>
+    <p>फ़ॉर्म भरें—हम आपसे 24 घंटे में बात करेंगे।</p>
+    <form class="card hero-card form" onsubmit="event.preventDefault(); alert('धन्यवाद! आपका संदेश मिल गया।');">
+      <label>
+        <span class="sr-only">नाम</span>
+        <input class="input" type="text" name="name" placeholder="आपका नाम" required>
+      </label>
+      <label>
+        <span class="sr-only">ईमेल</span>
+        <input class="input" type="email" name="email" placeholder="ईमेल" required>
+      </label>
+      <label>
+        <span class="sr-only">संदेश</span>
+        <textarea name="message" placeholder="आपका संदेश"></textarea>
+      </label>
+      <button class="btn btn-primary" type="submit">भेजें</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container center" style="gap:10px;flex-wrap:wrap">
+      <span>© <span id="year"></span> आपका ब्रांड</span> ·
+      <a href="#" class="muted">प्राइवेसी</a> ·
+      <a href="#" class="muted">टर्म्स</a>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    if(menuBtn){
+      menuBtn.addEventListener('click',()=>{
+        const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+        menuBtn.setAttribute('aria-expanded', String(!expanded));
+        mobileMenu.hidden = expanded;
+      });
+    }
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
